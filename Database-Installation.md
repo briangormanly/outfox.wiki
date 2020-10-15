@@ -1,8 +1,8 @@
-# PostgreSQL Database Installation
+## Installing PostgreSQL Database
 
 ### Windows
 
-For windows the best way to install PostgreSQL is through a website called [Enterprise Database](https://www.enterprisedb.com/). It will ask you to create a free account, please do that because its easier to install this all prepackaged. The reason being is the company bundles PostgreSQL, pgAdmin and the company's own stack builder, which is only a few of the tools. Select the 64-bit version unless you have a 32-bit version of Windows. We are using PostgreSQL version 12.4 (13 also works).
+For windows the best way to install PostgreSQL is through a website called [Enterprise Database](https://www.enterprisedb.com/). It will ask you to create a free account, please do that because its easier to install this all prepackaged. The reason being is the company bundles PostgreSQL, pgAdmin and the companys own stack builder, which is only a few of the tools. Select the 64-bit version unless you have a 32-bit version of Windows. We are using PostgreSQL version 12.4 (13 also works).
 
 1. Install the interactive installer from [Enterprise Database - PostgreSQL](https://www.enterprisedb.com/downloads/postgresql).
 2. Run the installer as administrator and answer yes to allowing the program to make changes to your computer. When its asking to make changes to your computer it will be editing your path variable meaning when you open Windows Powershell or Command Line you can run the command psql.
@@ -50,3 +50,57 @@ The best way to install postgresql on linux is to check your distrobutions docum
 3. Restart your system after the install and the service will be run automatically.
 
 Note - On Ubuntu pgAdmin typically isn't available. If you would like to try use [pgAdmin4 Apt Install](https://www.pgadmin.org/download/pgadmin-4-apt/)
+
+## Creating the User and Database
+
+### Windows and Mac (and linux if you installed pgAdmin)
+
+1. Open pgAdmin and if asked put in the postgres user password you created during the install.
+2. Hit the plus on servers. This will show you the PostgreSQL database currently running.
+3. Right click on Login/Group Rules. Then hit create new role the name will be **sqlize**.
+4. Go the the priviledges tab and click, can login, create database, update catalog, and inherit rights from parent roles. Hit save.
+5. Now right click the database called PostgreSQL and click create database.
+6. A prompt will appear and where it says database right **outfoxdb**.
+7. Underneath there will be a dropdown for owner and set the owner to **sqlize**.
+
+### Linux (Only terminal)
+
+1. Open the terminal and type `sudo -i -u postgres`. This will switch you over to the postgres user which is in charge of postgreSQL.
+2. In the terminal type `createdb -O sqlize outfoxdb`. This will create a database called outfox with sqlize as the owner.
+
+## Allow logging into the database without a password.
+
+This part is strictly for your local machine. In production this would not be a standard thing.
+
+### Windows
+
+1. Go to `C:/Program Files/postgresql/bin` and open pg_hba.conf.
+2. When opening the pg_hba.conf scroll to the bottom and you should see two lines. One will say `host all all 127.0.0.1/32 md5` and the other will be `host all all ::1/128 md5`.
+3. Where it says md5 you will change them to trust. This allows connections from your local machine to your database to not require a password.
+
+### Mac
+
+1. Open the terminal and type `ps aux | grep postgres`. This only works if a postgreSQL server is running.
+2. The output will look like `user 3391 0.0 0.0 2615032 804 ?? S 18Dec15 1:01.04 /usr/local/opt/postgresql/bin/postgres -D /usr/local/var/postgres -r /usr/local/var/postgres/server.log`. Most of this does not matter, the only important part is the part after `-D` so in this case `/usr/local/var/postgres`. This is where postgres is install on your mac machine.
+3. Navigate to where you Mac has installed postgres using `cd [folder name here]` and `cd ..`.
+4. Once you have reached the postgres folder you should be able to see the pg_hba.conf file.
+5. Open it in a text editor and scroll down to the bottom. You will see `host all all 127.0.0.1/32 md5` and the other will be `host all all ::1/128 md5`. Change the md5 part to trust. This will allow you to connect your local machine to your local database with no password,
+
+### Linux
+
+1. Open the terminal and use postgres user to open up psql by running `sudo -u postgres psql`. This will make you enter the psql shell as postgres.
+2. Run SHOW `hba_file;` in the psql terminal. This will show you the directory in which the pg_hba.conf is installed.
+3. Switch to the postgres user by running `sudo -i -u postgres` and navigate to the directory that the pg_hba.conf is located. (In order to get there you need to be the user postgres)
+4. Open the pg_hba.conf using vim, emacs, or nano(easiest) and scroll down until you see `host all all 127.0.0.1/32 md5` and the other will be `host all all ::1/128 md5`.
+5. Switch where it says md5 to trust. This will allow our local machine to connect to the local database without a password.
+
+# Testing the database by running the project
+
+This part applies to every operating system.
+
+1. Pull from master. Master will **always** work. So, in order to make sure out project works we will pull/clone from master.
+2. In the outfox directory run `npm i`.
+3. In the outfox/server directory run `npm i`.
+4. In the outfox/client directory run `npm i`.
+5. In the outfox directory run `npm run dev`. This will run the start script for both the front end and the back end.
+6. Pay attention to the prompt to make sure all models sync to the database. You will get an error if you cannot connect to the database.
