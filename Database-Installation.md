@@ -66,7 +66,7 @@ Note - On Ubuntu pgAdmin typically isn't available. If you would like to try use
 ### Linux (Only terminal)
 
 1. Open the terminal and type `sudo -i -u postgres`. This will switch you over to the postgres user which is in charge of postgreSQL. 
-2. Create the sqlize role in terminal -> `psql -c "CREATE ROLE sqlize WITH CREATEDB CREATEROLE LOGIN INHERIT PASSWORD 'outfoxdev';"`
+2. Create the sqlize role in terminal -> `psql -c "CREATE ROLE sqlize WITH CREATEDB CREATEROLE LOGIN INHERIT PASSWORD 'yourpasswordhere';"`
 3. In the terminal type `createdb -O sqlize outfoxdb`. This will create a database called outfox with sqlize as the owner.
 
 ## Allow logging into the database without a password.
