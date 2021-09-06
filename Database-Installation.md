@@ -75,7 +75,7 @@ This part is strictly for your local machine. In production this would not be a 
 
 ### Windows
 
-1. Go to `C:/Program Files/postgresql/bin` and open pg_hba.conf.
+1. Go to `C:/Program Files/postgresql/13/data` and open pg_hba.conf.
 2. When opening the pg_hba.conf scroll to the bottom and you should see two lines. One will say `host all all 127.0.0.1/32 md5` and the other will be `host all all ::1/128 md5`.
 3. Where it says md5 you will change them to trust. This allows connections from your local machine to your database to not require a password.
 
