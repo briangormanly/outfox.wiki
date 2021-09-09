@@ -58,7 +58,7 @@ Note - On Ubuntu pgAdmin typically isn't available. If you would like to try use
 1. Open pgAdmin and if asked put in the postgres user password you created during the install.
 2. Hit the plus on servers. This will show you the PostgreSQL database currently running.
 3. Right click on Login/Group Rules. Then hit create new role the name will be **sqlize**.
-4. Go the the priviledges tab and click, can login, create database, update catalog, and inherit rights from parent roles. Hit save.
+4. Go the the priviledges tab and click can login, superuser, create database, update catalog, and inherit rights from parent roles. Hit save.
 5. Now right click the database called PostgreSQL and click create database.
 6. A prompt will appear and where it says database right **outfoxdb**.
 7. Underneath there will be a dropdown for owner and set the owner to **sqlize**.
