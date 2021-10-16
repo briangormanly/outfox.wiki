@@ -2,7 +2,7 @@
 
 ### Windows
 
-For windows the best way to install PostgreSQL is through a website called [Enterprise Database](https://www.enterprisedb.com/). It will ask you to create a free account, please do that because its easier to install this all prepackaged. The reason being is the company bundles PostgreSQL, pgAdmin and the companys own stack builder, which is only a few of the tools. Select the 64-bit version unless you have a 32-bit version of Windows. We are using PostgreSQL version 12.4 (13 also works).
+For windows the best way to install PostgreSQL is through a website called [Enterprise Database](https://www.enterprisedb.com/). It will ask you to create a free account, please do that because its easier to install this all prepackaged. The reason being is the company bundles PostgreSQL, pgAdmin and the companys own stack builder, which is only a few of the tools. Select the 64-bit version unless you have a 32-bit version of Windows. We are using PostgreSQL version 14 (13 also works).
 
 1. Install the interactive installer from [Enterprise Database - PostgreSQL](https://www.enterprisedb.com/downloads/postgresql).
 2. Run the installer as administrator and answer yes to allowing the program to make changes to your computer. When its asking to make changes to your computer it will be editing your path variable meaning when you open Windows Powershell or Command Line you can run the command psql.
