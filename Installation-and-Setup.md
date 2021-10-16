@@ -41,7 +41,7 @@ Hint - Upon first opening pgAdmin a dialog might appear sayinh "pgAdmin.app can;
 
 ### Linux
 
-The best way to install postgresql on linux is to check your distrobutions documentation on it. So, I will only be covering the install for Ubuntu.
+The best way to install postgresql on linux is to check your distributions documentation on it. So, I will only be covering the install for Ubuntu.
 
 - Ubuntu
 
