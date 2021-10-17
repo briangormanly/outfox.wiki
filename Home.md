@@ -1,8 +1,9 @@
 # Welcome to the Outfox wiki
 
-## General Installation notes
+## Set Up Guide
 
 * [Installation/Setup](https://github.com/briangormanly/outfox/wiki/Installation)
+* [Running Outfox]
 
 ## ERD Documentation
 
