@@ -2,7 +2,7 @@
 
 ## Set Up Guide
 
-* [Installation/Setup](https://github.com/briangormanly/outfox/wiki/Installation)
+* [Installation/Setup](https://github.com/briangormanly/outfox/wiki/Installation-and-Setup)
 * [Running Outfox]
 
 ## ERD Documentation
