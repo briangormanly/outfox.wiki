@@ -12,11 +12,11 @@ For Windows, the best way to install PostgreSQL is through a website called [Ent
 6. It is going to ask to set a password. Set it to something you can remember because this will be the password for the postgres user which is the root user.
 7. Next, it is going to ask you to select the port number. We would suggest using the default of **5432** unless you have another software running on that port. (Like a older version of PostgreSQL or MySQL. In this case use 5433.)
 8. Select your locale, WE suggest using the default one. Then click your way through the screens until the installation begins.
-9. Once the installation is done it will ask you if you would like to obtain additional packages through Enterprise DB's stack builder. Select the box and hit finish.
-10. Once the stack builder launches hit the PostgreSQL installation on the drop down menu and click next.
-11. Expand the spatial extensions menu and select either the 32-bit or 64-bit version of the PostGIS bundle for the version of PostgreSQL you installed. Then expand the add-ons, tools and utilities menu and select EDB Language Pack. Click though several times until all software is installed.
-12. When the install for the files is finished click next to install both components. Agree to the license for PostGIS. Click through until you are asked to choose components. Make sure **PostGIS and Create spatial database** are selected. Click **next** and accept the default database location.
-13. Enter the password you made for the postgres user that was prompted earlier in the installation. Then continue through the prompts until PostGIS is installed.
+9. Once the installation is done, it will ask you if you would like to obtain additional packages through Enterprise DB's stack builder. Select the box and hit finish.
+10. Once the stack builder launches, hit the PostgreSQL installation on the drop down menu and click **next**.
+11. Expand the spatial extensions menu and select either the 32-bit or 64-bit version of the PostGIS bundle for the version of PostgreSQL you installed. Then, expand the add-ons, tools and utilities menu and select EDB Language Pack. Click though several times until all software is installed.
+12. When the install for the files is finished, click **next** to install both components. Agree to the license for PostGIS. Click through until you are asked to choose components. Make sure **PostGIS and Create spatial database** are selected. Click **next** and accept the default database location.
+13. Enter the password you made for the Postgres user that was prompted earlier in the installation. Then continue through the prompts until PostGIS is installed.
 14. Answer **yes** when asked to register GDAL. Also **yes** to setting **POSTGIS_ENABLE_DRIVERS and POSTGIS_ENABLE_OUTDB_RASTERS**.
 15. Installation is complete. Please view the portion on how to get the Outfoxdb created.
 
