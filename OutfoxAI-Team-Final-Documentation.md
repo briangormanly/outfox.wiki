@@ -1,1 +1,0 @@
-This is where the pdf version of the documentation will be located
